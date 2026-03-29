@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. JP's Pre-IELTS Placement Test</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #1a2744;
+      --navy-light: #243256;
+      --gold: #c9a84c;
+      --gold-light: #e8d08a;
+      --cream: #faf8f3;
+      --cream-dark: #f0ece0;
+      --text: #1e1e1e;
+      --muted: #6b6b6b;
+      --border: #ddd8c4;
+      --correct: #2d6a4f;
+      --incorrect: #9b2335;
+      --radius: 10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Source Serif 4', serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ─── HEADER ─── */
+    .site-header {
+      background: var(--navy);
+      color: white;
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .header-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+    .header-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      margin-top: 2px;
+    }
+    #timer-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 8px;
+      padding: 8px 18px;
+      text-align: center;
+      min-width: 110px;
+      flex-shrink: 0;
+    }
+    #timer-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+      display: block;
+    }
+    #timer-display {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: white;
+      letter-spacing: 0.05em;
+    }
+    #timer-display.urgent { color: #ff8080; }
+
+    /* ─── HERO BAND ─── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #2d4070 100%);
+      color: white;
+      text-align: center;
+      padding: 52px 24px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: white;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .hero-meta {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .hero-meta span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .gold-line {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      margin: 16px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ─── STUDENT INFO ─── */
+    .student-card {
+      max-width: 900px;
+      margin: 32px auto 0;
+      padding: 0 24px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: 0 2px 12px rgba(26,39,68,0.06);
+    }
+    @media(max-width:500px){ .info-grid { grid-template-columns: 1fr; } }
+    .info-field label {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .info-field input {
+      width: 100%;
+      padding: 9px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--cream);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .info-field input:focus { border-color: var(--gold); background: white; }
+    .info-field input.name-error { border-color: var(--incorrect); background: #fff5f5; animation: shake 0.35s ease; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
+
+    /* ─── UNANSWERED HIGHLIGHT ─── */
+    .question-block.unanswered .question-text,
+    .tfng-group.unanswered .question-text,
+    .short-answer-block.unanswered .question-text {
+      color: var(--incorrect);
+    }
+    .question-block.unanswered .options-grid .option-label,
+    .tfng-group.unanswered .tfng-options .tfng-btn,
+    .short-answer-block.unanswered .short-answer-input {
+      border-color: #e8a0a8;
+      background: #fff5f7;
+    }
+    .unanswered-pulse {
+      animation: pulseRed 1.2s ease;
+    }
+    @keyframes pulseRed {
+      0%   { box-shadow: 0 0 0 0 rgba(155,35,53,0.25); }
+      50%  { box-shadow: 0 0 0 8px rgba(155,35,53,0); }
+      100% { box-shadow: 0 0 0 0 rgba(155,35,53,0); }
+    }
+
+    /* ─── INCOMPLETE MODAL ─── */
+    #incomplete-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26,39,68,0.85);
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    #incomplete-overlay.show { display: flex; }
+    .incomplete-box {
+      background: white;
+      border-radius: 14px;
+      padding: 36px 32px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+    .incomplete-icon { font-size: 2.4rem; margin-bottom: 10px; }
+    .incomplete-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .incomplete-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+    .missing-list {
+      background: #fff5f7;
+      border: 1px solid #f0c0c8;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .missing-list-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--incorrect);
+      margin-bottom: 10px;
+    }
+    .missing-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .missing-chip {
+      background: white;
+      border: 1.5px solid #e8a0a8;
+      border-radius: 5px;
+      padding: 3px 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--incorrect);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .missing-chip:hover { background: var(--incorrect); color: white; border-color: var(--incorrect); }
+    .incomplete-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-go-back {
+      flex: 1;
+      padding: 11px 20px;
+      background: var(--navy);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-go-back:hover { background: #243256; }
+    .btn-submit-anyway {
+      flex: 1;
+      padding: 11px 20px;
+      background: white;
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-submit-anyway:hover { border-color: var(--muted); color: var(--text); }
+
+    /* ─── MAIN CONTENT ─── */
+    .test-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 24px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* ─── SECTION ─── */
+    .section-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(26,39,68,0.06);
+    }
+    .section-header {
+      background: var(--navy);
+      color: white;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .section-num {
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      flex: 1;
+    }
+    .section-marks {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+    .section-instruction {
+      padding: 16px 28px;
+      background: var(--cream-dark);
+      border-bottom: 1px solid var(--border);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.5;
+    }
+    .section-body { padding: 24px 28px; }
+
+    /* ─── MCQ QUESTIONS ─── */
+    .question-block {
+      margin-bottom: 28px;
+    }
+    .question-block:last-child { margin-bottom: 0; }
+    .question-text {
+      font-size: 0.97rem;
+      line-height: 1.6;
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+    .q-num {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      color: var(--navy);
+      margin-right: 4px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media(max-width:520px){ .options-grid { grid-template-columns: 1fr; } }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      background: var(--cream);
+    }
+    .option-label:hover { border-color: var(--gold); background: #fffbf0; }
+    .option-label input[type=radio] { display: none; }
+    .option-label.selected {
+      border-color: var(--navy);
+      background: #eef1f8;
+    }
+    .option-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      color: var(--muted);
+      transition: all 0.15s;
+      text-transform: uppercase;
+    }
+    .option-label.selected .option-circle {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: white;
+    }
+
+    /* ─── READING PASSAGE ─── */
+    .passage-box {
+      background: var(--cream-dark);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      font-size: 0.93rem;
+      line-height: 1.75;
+    }
+    .passage-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .passage-box p { margin-bottom: 14px; }
+    .passage-box p:last-child { margin-bottom: 0; }
+
+    /* ─── T/F/NG ─── */
+    .tfng-group { margin-bottom: 18px; }
+    .tfng-group .question-text { margin-bottom: 8px; }
+    .tfng-options { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tfng-btn {
+      padding: 7px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: var(--muted);
+    }
+    .tfng-btn:hover { border-color: var(--gold); color: var(--navy); }
+    .tfng-btn.active { background: var(--navy); border-color: var(--navy); color: white; }
+
+    /* ─── SHORT ANSWER ─── */
+    .short-answer-block { margin-bottom: 20px; }
+    .short-answer-block .question-text { margin-bottom: 8px; }
+    .short-answer-input {
+      width: 100%;
+      max-width: 380px;
+      padding: 9px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.93rem;
+      background: var(--cream);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .short-answer-input:focus { border-color: var(--gold); background: white; }
+
+    /* ─── WRITING ─── */
+    .writing-prompt {
+      background: var(--cream-dark);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .writing-prompt strong { color: var(--navy); }
+    .writing-textarea {
+      width: 100%;
+      min-height: 200px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      background: var(--cream);
+      color: var(--text);
+      outline: none;
+      resize: vertical;
+      transition: border-color 0.2s;
+    }
+    .writing-textarea:focus { border-color: var(--gold); background: white; }
+    .word-count {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+      text-align: right;
+    }
+    .word-count span { font-weight: 600; color: var(--navy); }
+
+    /* ─── DIVIDER ─── */
+    .q-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+
+    /* ─── PROGRESS BAR ─── */
+    .progress-bar-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    .progress-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: var(--cream-dark);
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--navy), var(--gold));
+      border-radius: 3px;
+      transition: width 0.4s ease;
+      width: 0%;
+    }
+    .progress-pct {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      min-width: 30px;
+      text-align: right;
+    }
+
+    /* ─── SUBMIT ─── */
+    .submit-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+    .submit-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(26,39,68,0.06);
+    }
+    .submit-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .btn-submit {
+      background: var(--navy);
+      color: white;
+      border: none;
+      padding: 14px 48px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      letter-spacing: 0.03em;
+    }
+    .btn-submit:hover { background: #243256; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,39,68,0.25); }
+    .btn-submit:active { transform: translateY(0); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* ─── SUCCESS / ERROR ─── */
+    #toast {
+      display: none;
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      z-index: 999;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp { from { opacity:0; transform: translateX(-50%) translateY(10px); } to { opacity:1; transform: translateX(-50%) translateY(0); } }
+
+    #success-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26,39,68,0.92);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 24px;
+    }
+    #success-overlay.show { display: flex; }
+    .success-box {
+      background: white;
+      border-radius: 14px;
+      padding: 48px 40px;
+      max-width: 440px;
+      width: 100%;
+    }
+    .success-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+    .success-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .success-box p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .success-score {
+      margin: 20px 0;
+      background: var(--cream-dark);
+      border-radius: 8px;
+      padding: 16px;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      font-size: 0.88rem;
+    }
+    .score-row:not(:last-child) { border-bottom: 1px solid var(--border); }
+    .score-row .score-val {
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .score-total {
+      border-top: 2px solid var(--navy) !important;
+      margin-top: 4px;
+      padding-top: 8px !important;
+      font-weight: 700;
+      font-size: 0.95rem !important;
+      color: var(--navy);
+    }
+  </style>
+</head>
+<body>
+
+<!-- STICKY HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div>
+      <div class="header-title">Mr. JP's Pre-IELTS Placement Test</div>
+      <div class="header-sub">Grades 6–8 &nbsp;·&nbsp; 60 Marks &nbsp;·&nbsp; 75 Minutes</div>
+    </div>
+    <div id="timer-box">
+      <span id="timer-label">Time Left</span>
+      <div id="timer-display">75:00</div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Placement Assessment</div>
+  <h1>Pre-IELTS Course Entry Test</h1>
+  <div class="gold-line"></div>
+  <div class="hero-meta">
+    <span>⏱ 75 Minutes</span>
+    <span>📝 60 Marks</span>
+    <span>📚 4 Parts</span>
+  </div>
+</div>
+
+<!-- STUDENT INFO -->
+<div class="student-card">
+  <div class="info-grid">
+    <div class="info-field">
+      <label for="student-name">Student Name</label>
+      <input type="text" id="student-name" placeholder="Enter your full name" required />
+    </div>
+    <div class="info-field">
+      <label for="test-date">Date</label>
+      <input type="date" id="test-date" />
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-bar-wrap" style="margin-top:20px;">
+  <div class="progress-row">
+    <span class="progress-label">Questions answered</span>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <span class="progress-pct" id="progress-pct">0%</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     MAIN TEST
+══════════════════════════════════ -->
+<div class="test-container">
+
+  <!-- PART 1: VOCABULARY -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-num">Part 1</span>
+      <span class="section-title">Vocabulary</span>
+      <span class="section-marks">20 Marks</span>
+    </div>
+    <div class="section-instruction">
+      Choose the correct word to complete the sentence. Click on your answer.
+    </div>
+    <div class="section-body" id="vocab-section">
+      <!-- Questions 1–20 rendered by JS -->
+    </div>
+  </div>
+
+  <!-- PART 2: GRAMMAR -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-num">Part 2</span>
+      <span class="section-title">Grammar</span>
+      <span class="section-marks">20 Marks</span>
+    </div>
+    <div class="section-instruction">
+      Choose the correct grammatical form to complete the sentence. Click on your answer.
+    </div>
+    <div class="section-body" id="grammar-section">
+      <!-- Questions 21–40 rendered by JS -->
+    </div>
+  </div>
+
+  <!-- PART 3: READING -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-num">Part 3</span>
+      <span class="section-title">Reading Comprehension</span>
+      <span class="section-marks">10 Marks</span>
+    </div>
+    <div class="section-instruction">
+      Read the passage carefully and answer all questions below.
+    </div>
+    <div class="section-body">
+      <!-- Passage -->
+      <div class="passage-box">
+        <h3>The Secret Beneath the Farm</h3>
+        <p>When fourteen-year-old Leo took his golden retriever, Barnaby, for a walk in the countryside behind his grandfather's farm, he expected nothing more than a quiet afternoon. The weather was unusually gloomy, with thick, grey clouds gathering in the distance. As they wandered near a rocky hillside, Barnaby suddenly darted into a thick patch of thorny bushes, barking frantically. Leo sighed, pushing his way through the scratching branches to retrieve the energetic dog.</p>
+        <p>To his absolute astonishment, Leo didn't just find Barnaby. The dog was standing at the edge of a massive, dark hole hidden beneath a heavy layer of moss and rocks. Curious but cautious, Leo pulled a small flashlight from his jacket pocket and shined the beam into the opening. The weak light revealed a steep, slippery drop that opened up into a breathtaking underground cave.</p>
+        <p>The following day, Leo returned with his grandfather and proper caving equipment. As they descended into the cavern, they were greeted by a magnificent sight. Giant stalactites hung from the ceiling like icy chandeliers, and the walls sparkled as if they were covered in millions of tiny diamonds. The air was cool and damp, and the only sound was the echoing drip of water hitting the rocky floor.</p>
+        <p>Local geologists later explored the site and confirmed that Leo had stumbled upon a previously unknown network of caves that had been sealed off for thousands of years. While Leo became a local celebrity overnight, he remained humble about his discovery. For him, the real reward wasn't the fame or the interviews on the evening news. It was the thrill of the unexpected adventure, proving that incredible mysteries can still be found right in our own backyards, waiting to be uncovered.</p>
+      </div>
+
+      <!-- 41–45: True/False/Not Given -->
+      <div style="margin-bottom:24px;">
+        <p style="font-family:'DM Sans',sans-serif;font-size:0.83rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--navy);margin-bottom:16px;">Questions 41–45: True, False, or Not Given (5 marks)</p>
+        <p style="font-size:0.87rem;color:var(--muted);margin-bottom:16px;font-style:italic;">Decide if each statement is TRUE, FALSE, or NOT GIVEN based on the passage.</p>
+
+        <div class="tfng-group">
+          <div class="question-text"><span class="q-num">41.</span> Leo's grandfather owned the farm near the rocky hillside.</div>
+          <div class="tfng-options">
+            <button class="tfng-btn" data-q="q41" data-val="TRUE">TRUE</button>
+            <button class="tfng-btn" data-q="q41" data-val="FALSE">FALSE</button>
+            <button class="tfng-btn" data-q="q41" data-val="NOT GIVEN">NOT GIVEN</button>
+          </div>
+        </div>
+        <hr class="q-divider">
+        <div class="tfng-group">
+          <div class="question-text"><span class="q-num">42.</span> The weather was bright and sunny on the day of the discovery.</div>
+          <div class="tfng-options">
+            <button class="tfng-btn" data-q="q42" data-val="TRUE">TRUE</button>
+            <button class="tfng-btn" data-q="q42" data-val="FALSE">FALSE</button>
+            <button class="tfng-btn" data-q="q42" data-val="NOT GIVEN">NOT GIVEN</button>
+          </div>
+        </div>
+        <hr class="q-divider">
+        <div class="tfng-group">
+          <div class="question-text"><span class="q-num">43.</span> Barnaby was a trained search and rescue dog.</div>
+          <div class="tfng-options">
+            <button class="tfng-btn" data-q="q43" data-val="TRUE">TRUE</button>
+            <button class="tfng-btn" data-q="q43" data-val="FALSE">FALSE</button>
+            <button class="tfng-btn" data-q="q43" data-val="NOT GIVEN">NOT GIVEN</button>
+          </div>
+        </div>
+        <hr class="q-divider">
+        <div class="tfng-group">
+          <div class="question-text"><span class="q-num">44.</span> Leo went inside the cave immediately after finding it.</div>
+          <div class="tfng-options">
+            <button class="tfng-btn" data-q="q44" data-val="TRUE">TRUE</button>
+            <button class="tfng-btn" data-q="q44" data-val="FALSE">FALSE</button>
+            <button class="tfng-btn" data-q="q44" data-val="NOT GIVEN">NOT GIVEN</button>
+          </div>
+        </div>
+        <hr class="q-divider">
+        <div class="tfng-group">
+          <div class="question-text"><span class="q-num">45.</span> The geologists found ancient animal bones hidden inside the cave.</div>
+          <div class="tfng-options">
+            <button class="tfng-btn" data-q="q45" data-val="TRUE">TRUE</button>
+            <button class="tfng-btn" data-q="q45" data-val="FALSE">FALSE</button>
+            <button class="tfng-btn" data-q="q45" data-val="NOT GIVEN">NOT GIVEN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 46–50: Short Answer -->
+      <div>
+        <p style="font-family:'DM Sans',sans-serif;font-size:0.83rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--navy);margin-bottom:16px;">Questions 46–50: Short Answer (5 marks)</p>
+        <p style="font-size:0.87rem;color:var(--muted);margin-bottom:16px;font-style:italic;">Answer using NO MORE THAN THREE WORDS from the text.</p>
+
+        <div class="short-answer-block">
+          <div class="question-text"><span class="q-num">46.</span> What kind of bushes did the dog run into?</div>
+          <input type="text" class="short-answer-input" id="q46" placeholder="Your answer…" data-q="q46" />
+        </div>
+        <hr class="q-divider">
+        <div class="short-answer-block">
+          <div class="question-text"><span class="q-num">47.</span> What object did Leo use to look inside the dark hole?</div>
+          <input type="text" class="short-answer-input" id="q47" placeholder="Your answer…" data-q="q47" />
+        </div>
+        <hr class="q-divider">
+        <div class="short-answer-block">
+          <div class="question-text"><span class="q-num">48.</span> What did the giant rocks hanging from the ceiling look like?</div>
+          <input type="text" class="short-answer-input" id="q48" placeholder="Your answer…" data-q="q48" />
+        </div>
+        <hr class="q-divider">
+        <div class="short-answer-block">
+          <div class="question-text"><span class="q-num">49.</span> How long had the cave network been sealed off?</div>
+          <input type="text" class="short-answer-input" id="q49" placeholder="Your answer…" data-q="q49" />
+        </div>
+        <hr class="q-divider">
+        <div class="short-answer-block">
+          <div class="question-text"><span class="q-num">50.</span> What did Leo consider to be his "real reward"?</div>
+          <input type="text" class="short-answer-input" id="q50" placeholder="Your answer…" data-q="q50" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 4: WRITING -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-num">Part 4</span>
+      <span class="section-title">Writing</span>
+      <span class="section-marks">10 Marks</span>
+    </div>
+    <div class="section-instruction">
+      Write your answer in the space below. You should spend about 15 minutes on this task.
+    </div>
+    <div class="section-body">
+      <div class="writing-prompt">
+        <strong>Prompt:</strong> Your teacher has asked you to write about your favourite hobby. Write a short paragraph (<strong>100–120 words</strong>) explaining:
+        <ul style="margin-top:10px;padding-left:20px;line-height:1.8;font-size:0.92rem;">
+          <li>What your favourite hobby is.</li>
+          <li>When and how you started doing it.</li>
+          <li>Why you enjoy it so much.</li>
+        </ul>
+      </div>
+      <textarea class="writing-textarea" id="writing-answer" placeholder="Write your paragraph here…"></textarea>
+      <div class="word-count">Word count: <span id="word-count-display">0</span> / 120</div>
+    </div>
+  </div>
+
+</div><!-- /test-container -->
+
+<!-- SUBMIT -->
+<div class="submit-section">
+  <div class="submit-card">
+    <p>Make sure you have answered all questions before submitting.<br>Your test will be sent directly to Mr. JP for review.</p>
+    <button class="btn-submit" id="submit-btn" onclick="submitTest()">Submit My Test</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- SUCCESS OVERLAY -->
+<div id="success-overlay">
+  <div class="success-box">
+    <div class="success-icon">✅</div>
+    <h2>Test Submitted!</h2>
+    <p>Your answers have been sent to Mr. JP. Good luck with your placement results!</p>
+    <div class="success-score" id="score-breakdown"></div>
+    <p style="margin-top:16px;font-size:0.83rem;">You may now close this page.</p>
+  </div>
+</div>
+
+<!-- INCOMPLETE MODAL -->
+<div id="incomplete-overlay">
+  <div class="incomplete-box">
+    <div class="incomplete-icon">⚠️</div>
+    <h3>You have unanswered questions</h3>
+    <p>The questions below haven't been answered yet. Click any question number to jump straight to it, or submit anyway if you'd like to leave them blank.</p>
+    <div class="missing-list">
+      <div class="missing-list-title">Unanswered questions</div>
+      <div class="missing-chips" id="missing-chips"></div>
+    </div>
+    <div class="incomplete-actions">
+      <button class="btn-go-back" onclick="closeIncompleteModal()">← Go Back &amp; Complete</button>
+      <button class="btn-submit-anyway" onclick="forceSubmit()">Submit Anyway</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════ -->
+<script>
+/* ─── QUESTION DATA ─── */
+const vocabQuestions = [
+  { q: "My brother is very ________. He always shares his snacks and helps me with my homework.", opts: ["selfish","generous","lazy","aggressive"], ans: "b" },
+  { q: "The scientists made an amazing ________ about the bottom of the ocean.", opts: ["invention","discovery","machine","journey"], ans: "b" },
+  { q: "If you want to stay healthy, you should ________ eating too much junk food.", opts: ["avoid","prefer","invite","practice"], ans: "a" },
+  { q: "The weather was extremely ________, so we decided to stay indoors.", opts: ["pleasant","freezing","boiling","bright"], ans: "b" },
+  { q: "I need to go to the ________ to buy some medicine for my headache.", opts: ["bakery","library","pharmacy","post office"], ans: "c" },
+  { q: "The school ________ a new rule about using mobile phones in class.", opts: ["performed","introduced","arrived","competed"], ans: "b" },
+  { q: "It is important to protect the ________ so that animals have a safe place to live.", opts: ["environment","destination","apartment","laboratory"], ans: "a" },
+  { q: "The student gave a brilliant ________ about the solar system.", opts: ["conversation","translation","presentation","information"], ans: "c" },
+  { q: "Heavy rain can ________ serious floods in the city centre.", opts: ["achieve","cause","solve","happen"], ans: "b" },
+  { q: "She was very ________ when she won the first prize in the art competition.", opts: ["exhausted","thrilled","miserable","confused"], ans: "b" },
+  { q: "We need to find a ________ to this difficult math problem.", opts: ["result","solution","reason","purpose"], ans: "b" },
+  { q: "The internet is a useful tool, but it has some ________ as well.", opts: ["benefits","advantages","drawbacks","improvements"], ans: "c" },
+  { q: "Animals that sleep during the day and are active at night are ________.", opts: ["rare","domestic","nocturnal","extinct"], ans: "c" },
+  { q: "The teacher asked us to ________ the main points of the story in our own words.", opts: ["memorize","summarize","criticize","apologize"], ans: "b" },
+  { q: "A diet that includes a variety of fruits and vegetables is ________ for your health.", opts: ["harmful","optional","beneficial","typical"], ans: "c" },
+  { q: "The museum has a huge ________ of ancient Egyptian artifacts.", opts: ["collection","connection","combination","creation"], ans: "a" },
+  { q: "I cannot ________ on my homework when there is so much noise.", opts: ["rely","depend","concentrate","insist"], ans: "c" },
+  { q: "To be successful in learning a language, you need a lot of ________.", opts: ["patience","height","temperature","distance"], ans: "a" },
+  { q: "The new software allows users to ________ their photos easily.", opts: ["construct","edit","invent","damage"], ans: "b" },
+  { q: "Deforestation is a major threat to wildlife ________ around the world.", opts: ["habitats","vehicles","routines","industries"], ans: "a" },
+];
+
+const grammarQuestions = [
+  { q: "I ________ to the cinema with my friends last Saturday.", opts: ["go","went","have gone","going"], ans: "b" },
+  { q: "Mount Everest is ________ mountain in the world.", opts: ["higher","the highest","more high","the most high"], ans: "b" },
+  { q: "Sarah ________ her homework right now, so she can't come to the phone.", opts: ["does","is doing","did","has done"], ans: "b" },
+  { q: "We don't have ________ milk left in the fridge. Can you buy some?", opts: ["some","any","many","a few"], ans: "b" },
+  { q: "If it rains tomorrow, we ________ the school trip.", opts: ["cancel","will cancel","cancelled","are cancelling"], ans: "b" },
+  { q: "I have lived in this city ________ five years.", opts: ["since","for","during","ago"], ans: "b" },
+  { q: "The book ________ I borrowed from the library was incredibly interesting.", opts: ["who","where","which","whose"], ans: "c" },
+  { q: "You ________ eat in the classroom; it is strictly forbidden.", opts: ["shouldn't","don't have to","couldn't","mustn't"], ans: "d" },
+  { q: "By the time we arrived at the station, the train ________.", opts: ["leaves","left","has left","had left"], ans: "d" },
+  { q: "He enjoys ________ football with his friends on the weekends.", opts: ["play","to play","playing","played"], ans: "c" },
+  { q: "The Eiffel Tower ________ built in 1889.", opts: ["is","was","has","had"], ans: "b" },
+  { q: "________ the heavy rain, the football match continued.", opts: ["Despite","Although","Because","However"], ans: "a" },
+  { q: "If I ________ you, I would study harder for the final exam.", opts: ["am","was","were","be"], ans: "c" },
+  { q: "She asked me where ________ going.", opts: ["I was","was I","am I","I am"], ans: "a" },
+  { q: "This is the student ________ science project won the gold medal.", opts: ["who","whom","whose","which"], ans: "c" },
+  { q: "I am not used ________ up so early in the morning.", opts: ["to wake","wake","to waking","waking"], ans: "c" },
+  { q: "Neither my brother ________ my sister likes broccoli.", opts: ["or","nor","and","yet"], ans: "b" },
+  { q: "The homework ________ by tomorrow morning.", opts: ["must finish","must be finished","must finished","must have finished"], ans: "b" },
+  { q: "I wish I ________ speak French fluently.", opts: ["can","could","will","am able"], ans: "b" },
+  { q: "Rarely ________ such a beautiful sunset.", opts: ["I have seen","have I seen","I saw","I see"], ans: "b" },
+];
+
+const answerKey = {
+  /* vocab */
+  q1:"b",q2:"b",q3:"a",q4:"b",q5:"c",q6:"b",q7:"a",q8:"c",q9:"b",q10:"b",
+  q11:"b",q12:"c",q13:"c",q14:"b",q15:"c",q16:"a",q17:"c",q18:"a",q19:"b",q20:"a",
+  /* grammar */
+  q21:"b",q22:"b",q23:"b",q24:"b",q25:"b",q26:"b",q27:"c",q28:"d",q29:"d",q30:"c",
+  q31:"b",q32:"a",q33:"c",q34:"a",q35:"c",q36:"c",q37:"b",q38:"b",q39:"b",q40:"b",
+  /* TFNG */
+  q41:"TRUE",q42:"FALSE",q43:"NOT GIVEN",q44:"FALSE",q45:"NOT GIVEN",
+  /* Short answer (accepted variants lowercase) */
+  q46:["thorny bushes"],
+  q47:["small flashlight","a small flashlight"],
+  q48:["icy chandeliers"],
+  q49:["thousands of years"],
+  q50:["unexpected adventure","the unexpected adventure"],
+};
+
+const LETTERS = ["a","b","c","d"];
+
+/* ─── RENDER MCQ ─── */
+function renderMCQ(container, questions, startNum) {
+  questions.forEach((data, idx) => {
+    const num = startNum + idx;
+    const qId = `q${num}`;
+    const block = document.createElement('div');
+    block.className = 'question-block';
+    if (idx > 0) {
+      const hr = document.createElement('hr');
+      hr.className = 'q-divider';
+      container.appendChild(hr);
+    }
+    block.innerHTML = `
+      <div class="question-text"><span class="q-num">${num}.</span> ${data.q}</div>
+      <div class="options-grid">
+        ${data.opts.map((opt, i) => `
+          <label class="option-label" data-q="${qId}" data-val="${LETTERS[i]}">
+            <input type="radio" name="${qId}" value="${LETTERS[i]}" />
+            <span class="option-circle">${LETTERS[i]}</span>
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+      </div>
+    `;
+    container.appendChild(block);
+  });
+}
+
+renderMCQ(document.getElementById('vocab-section'), vocabQuestions, 1);
+renderMCQ(document.getElementById('grammar-section'), grammarQuestions, 21);
+
+/* ══════════════════════════════════
+   LOCALSTORAGE PERSISTENCE
+══════════════════════════════════ */
+const STORAGE_KEY = 'mrjp_preielts_progress';
+
+function saveProgress() {
+  const data = {
+    name: document.getElementById('student-name').value,
+    mcq: {},
+    tfng: {},
+    short: {},
+    writing: document.getElementById('writing-answer').value,
+    timerSec: totalSec,
+  };
+  for (let i = 1; i <= 40; i++) {
+    const sel = document.querySelector(`.option-label[data-q="q${i}"].selected`);
+    if (sel) data.mcq[`q${i}`] = sel.dataset.val;
+  }
+  for (let i = 41; i <= 45; i++) {
+    const active = document.querySelector(`.tfng-btn[data-q="q${i}"].active`);
+    if (active) data.tfng[`q${i}`] = active.dataset.val;
+  }
+  for (let i = 46; i <= 50; i++) {
+    data.short[`q${i}`] = document.getElementById(`q${i}`)?.value || '';
+  }
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+}
+
+function restoreProgress() {
+  let data;
+  try { data = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch(e) {}
+  if (!data) return;
+
+  // Name
+  if (data.name) document.getElementById('student-name').value = data.name;
+
+  // MCQ
+  Object.entries(data.mcq || {}).forEach(([q, val]) => {
+    const lbl = document.querySelector(`.option-label[data-q="${q}"][data-val="${val}"]`);
+    if (lbl) { lbl.classList.add('selected'); lbl.querySelector('input').checked = true; }
+  });
+
+  // T/F/NG
+  Object.entries(data.tfng || {}).forEach(([q, val]) => {
+    const btn = document.querySelector(`.tfng-btn[data-q="${q}"][data-val="${val}"]`);
+    if (btn) btn.classList.add('active');
+  });
+
+  // Short answer
+  Object.entries(data.short || {}).forEach(([q, val]) => {
+    const el = document.getElementById(q);
+    if (el) el.value = val;
+  });
+
+  // Writing
+  if (data.writing) {
+    const ta = document.getElementById('writing-answer');
+    ta.value = data.writing;
+    const words = ta.value.trim() === '' ? 0 : ta.value.trim().split(/\s+/).length;
+    const wc = document.getElementById('word-count-display');
+    wc.textContent = words;
+    wc.style.color = (words >= 100 && words <= 120) ? 'var(--correct)' : (words > 120 ? 'var(--incorrect)' : 'var(--navy)');
+  }
+
+  // Timer — restore remaining seconds if saved recently
+  if (typeof data.timerSec === 'number' && data.timerSec > 0 && data.timerSec < 75 * 60) {
+    totalSec = data.timerSec;
+  }
+}
+
+function clearProgress() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+}
+
+/* ─── MCQ SELECTION ─── */
+document.addEventListener('click', e => {
+  const lbl = e.target.closest('.option-label');
+  if (!lbl) return;
+  const q = lbl.dataset.q;
+  document.querySelectorAll(`.option-label[data-q="${q}"]`).forEach(l => l.classList.remove('selected'));
+  lbl.classList.add('selected');
+  lbl.querySelector('input').checked = true;
+  updateProgress();
+  saveProgress();
+});
+
+/* ─── T/F/NG BUTTONS ─── */
+document.querySelectorAll('.tfng-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const q = btn.dataset.q;
+    document.querySelectorAll(`.tfng-btn[data-q="${q}"]`).forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    updateProgress();
+    saveProgress();
+  });
+});
+
+/* ─── SHORT ANSWER INPUTS ─── */
+document.querySelectorAll('.short-answer-input').forEach(inp => {
+  inp.addEventListener('input', () => { updateProgress(); saveProgress(); });
+});
+
+/* ─── NAME INPUT ─── */
+const nameInput = document.getElementById('student-name');
+nameInput.addEventListener('input', () => {
+  nameInput.classList.remove('name-error');
+  saveProgress();
+});
+
+/* ─── WORD COUNT ─── */
+const writingTA = document.getElementById('writing-answer');
+const wcDisplay = document.getElementById('word-count-display');
+writingTA.addEventListener('input', () => {
+  const words = writingTA.value.trim() === '' ? 0 : writingTA.value.trim().split(/\s+/).length;
+  wcDisplay.textContent = words;
+  wcDisplay.style.color = (words >= 100 && words <= 120) ? 'var(--correct)' : (words > 120 ? 'var(--incorrect)' : 'var(--navy)');
+  updateProgress();
+  saveProgress();
+});
+
+/* ─── PROGRESS ─── */
+const TOTAL_Q = 50;
+function updateProgress() {
+  let answered = 0;
+  for (let i = 1; i <= 40; i++) {
+    if (document.querySelector(`.option-label[data-q="q${i}"].selected`)) answered++;
+  }
+  for (let i = 41; i <= 45; i++) {
+    if (document.querySelector(`.tfng-btn[data-q="q${i}"].active`)) answered++;
+  }
+  for (let i = 46; i <= 50; i++) {
+    if (document.getElementById(`q${i}`)?.value.trim()) answered++;
+  }
+  if (writingTA.value.trim().length > 10) answered++;
+  const pct = Math.round((answered / TOTAL_Q) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+/* ─── TIMER ─── */
+let totalSec = 75 * 60;
+// Restore saved timer before starting (restoreProgress sets totalSec if applicable)
+restoreProgress();
+updateProgress();
+
+const timerEl = document.getElementById('timer-display');
+const timerInterval = setInterval(() => {
+  totalSec--;
+  const m = Math.floor(totalSec / 60).toString().padStart(2,'0');
+  const s = (totalSec % 60).toString().padStart(2,'0');
+  timerEl.textContent = `${m}:${s}`;
+  if (totalSec <= 300) timerEl.classList.add('urgent');
+  // Save timer every 10 seconds to reduce write frequency
+  if (totalSec % 10 === 0) saveProgress();
+  if (totalSec <= 0) {
+    clearInterval(timerInterval);
+    timerEl.textContent = '00:00';
+    showToast('⏰ Time is up! Submitting your test…');
+    setTimeout(submitTest, 1500);
+  }
+}, 1000);
+
+/* ─── AUTO-SCORE ─── */
+function calcScore() {
+  let vocab = 0, grammar = 0, tfng = 0, shortAns = 0;
+  for (let i = 1; i <= 20; i++) {
+    const sel = document.querySelector(`.option-label[data-q="q${i}"].selected`);
+    if (sel && sel.dataset.val === answerKey[`q${i}`]) vocab++;
+  }
+  for (let i = 21; i <= 40; i++) {
+    const sel = document.querySelector(`.option-label[data-q="q${i}"].selected`);
+    if (sel && sel.dataset.val === answerKey[`q${i}`]) grammar++;
+  }
+  for (let i = 41; i <= 45; i++) {
+    const active = document.querySelector(`.tfng-btn[data-q="q${i}"].active`);
+    if (active && active.dataset.val === answerKey[`q${i}`]) tfng++;
+  }
+  for (let i = 46; i <= 50; i++) {
+    const val = (document.getElementById(`q${i}`)?.value || '').trim().toLowerCase();
+    const accepted = answerKey[`q${i}`];
+    if (accepted.some(a => val === a.toLowerCase())) shortAns++;
+  }
+  return { vocab, grammar, tfng, shortAns };
+}
+
+function collectAnswers() {
+  const ans = {};
+  for (let i = 1; i <= 40; i++) {
+    const sel = document.querySelector(`.option-label[data-q="q${i}"].selected`);
+    ans[`Q${i}`] = sel ? sel.dataset.val.toUpperCase() : '(no answer)';
+  }
+  for (let i = 41; i <= 45; i++) {
+    const active = document.querySelector(`.tfng-btn[data-q="q${i}"].active`);
+    ans[`Q${i}`] = active ? active.dataset.val : '(no answer)';
+  }
+  for (let i = 46; i <= 50; i++) {
+    ans[`Q${i}`] = document.getElementById(`q${i}`)?.value.trim() || '(no answer)';
+  }
+  return ans;
+}
+
+/* ─── FIND UNANSWERED ─── */
+function findUnanswered() {
+  const missing = [];
+  for (let i = 1; i <= 40; i++) {
+    if (!document.querySelector(`.option-label[data-q="q${i}"].selected`)) missing.push(i);
+  }
+  for (let i = 41; i <= 45; i++) {
+    if (!document.querySelector(`.tfng-btn[data-q="q${i}"].active`)) missing.push(i);
+  }
+  for (let i = 46; i <= 50; i++) {
+    if (!document.getElementById(`q${i}`)?.value.trim()) missing.push(i);
+  }
+  if (writingTA.value.trim().length < 5) missing.push('Writing');
+  return missing;
+}
+
+function highlightUnanswered(missing) {
+  // Clear previous highlights
+  document.querySelectorAll('.unanswered').forEach(el => el.classList.remove('unanswered', 'unanswered-pulse'));
+
+  missing.forEach(num => {
+    if (num === 'Writing') {
+      writingTA.classList.add('unanswered-pulse');
+      writingTA.style.borderColor = '#e8a0a8';
+      writingTA.style.background = '#fff5f7';
+      return;
+    }
+    if (num >= 1 && num <= 40) {
+      const block = document.querySelector(`.option-label[data-q="q${num}"]`)?.closest('.question-block');
+      if (block) { block.classList.add('unanswered', 'unanswered-pulse'); }
+    } else if (num >= 41 && num <= 45) {
+      const group = document.querySelector(`.tfng-btn[data-q="q${num}"]`)?.closest('.tfng-group');
+      if (group) { group.classList.add('unanswered', 'unanswered-pulse'); }
+    } else if (num >= 46 && num <= 50) {
+      const block = document.getElementById(`q${num}`)?.closest('.short-answer-block');
+      if (block) { block.classList.add('unanswered', 'unanswered-pulse'); }
+    }
+  });
+}
+
+function scrollToQuestion(num) {
+  closeIncompleteModal();
+  let target;
+  if (num === 'Writing') {
+    target = writingTA;
+  } else if (num >= 1 && num <= 40) {
+    target = document.querySelector(`.option-label[data-q="q${num}"]`)?.closest('.question-block');
+  } else if (num >= 41 && num <= 45) {
+    target = document.querySelector(`.tfng-btn[data-q="q${num}"]`)?.closest('.tfng-group');
+  } else {
+    target = document.getElementById(`q${num}`)?.closest('.short-answer-block');
+  }
+  if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
+}
+
+function closeIncompleteModal() {
+  document.getElementById('incomplete-overlay').classList.remove('show');
+}
+
+function showIncompleteModal(missing) {
+  const chips = document.getElementById('missing-chips');
+  chips.innerHTML = missing.map(n =>
+    `<span class="missing-chip" onclick="scrollToQuestion(${typeof n === 'number' ? n : '"Writing"'})">${n === 'Writing' ? 'Part 4 – Writing' : 'Q' + n}</span>`
+  ).join('');
+  document.getElementById('incomplete-overlay').classList.add('show');
+}
+
+let _pendingSubmit = false;
+
+function forceSubmit() {
+  closeIncompleteModal();
+  _pendingSubmit = true;
+  submitTest();
+}
+
+/* ─── SUBMIT ─── */
+async function submitTest() {
+  const name = document.getElementById('student-name').value.trim();
+  const date = document.getElementById('test-date').value;
+  const writing = writingTA.value.trim();
+
+  // Mandatory name check with visual feedback
+  if (!name) {
+    nameInput.classList.add('name-error');
+    nameInput.focus();
+    nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showToast('⚠️ Please enter your full name before submitting.');
+    _pendingSubmit = false;
+    return;
+  }
+
+  // Unanswered questions check (skip if student chose "Submit Anyway")
+  if (!_pendingSubmit) {
+    const missing = findUnanswered();
+    if (missing.length > 0) {
+      highlightUnanswered(missing);
+      showIncompleteModal(missing);
+      return;
+    }
+  }
+  _pendingSubmit = false;
+
+  const scores = calcScore();
+  const totalObj = scores.vocab + scores.grammar + scores.tfng + scores.shortAns;
+  const answers = collectAnswers();
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+
+  const payload = {
+    "Student Name": name,
+    "Test Date": date || 'Not provided',
+    "--- SCORES (Auto-graded) ---": "---",
+    "Part 1 Vocabulary Score": `${scores.vocab} / 20`,
+    "Part 2 Grammar Score": `${scores.grammar} / 20`,
+    "Part 3 T/F/NG Score": `${scores.tfng} / 5`,
+    "Part 3 Short Answer Score": `${scores.shortAns} / 5`,
+    "Total Objective Score": `${totalObj} / 50`,
+    "Part 4 Writing": "(see below — to be graded by teacher)",
+    "--- ANSWERS ---": "---",
+    ...Object.fromEntries(Object.entries(answers)),
+    "--- WRITING RESPONSE ---": "---",
+    "Writing Answer (Q51)": writing || '(no answer)',
+  };
+
+  try {
+    const res = await fetch('https://formspree.io/f/mzdkegbo', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (res.ok) {
+      clearInterval(timerInterval);
+      clearProgress(); // Wipe saved data after successful submission
+      showSuccessOverlay(name, scores, totalObj);
+    } else {
+      throw new Error('Server error');
+    }
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = 'Submit My Test';
+    showToast('❌ Submission failed. Please check your internet and try again.');
+  }
+}
+
+function showSuccessOverlay(name, scores, totalObj) {
+  const breakdown = document.getElementById('score-breakdown');
+  breakdown.innerHTML = `
+    <div class="score-row"><span>Part 1 – Vocabulary</span><span class="score-val">${scores.vocab} / 20</span></div>
+    <div class="score-row"><span>Part 2 – Grammar</span><span class="score-val">${scores.grammar} / 20</span></div>
+    <div class="score-row"><span>Part 3 – T/F/NG</span><span class="score-val">${scores.tfng} / 5</span></div>
+    <div class="score-row"><span>Part 3 – Short Answer</span><span class="score-val">${scores.shortAns} / 5</span></div>
+    <div class="score-row"><span>Part 4 – Writing</span><span class="score-val">Teacher graded</span></div>
+    <div class="score-row score-total"><span>Objective Total</span><span>${totalObj} / 50</span></div>
+  `;
+  document.getElementById('success-overlay').classList.add('show');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 4000);
+}
+
+// Autofill today's date
+const today = new Date();
+const yyyy = today.getFullYear();
+const mm = String(today.getMonth() + 1).padStart(2, '0');
+const dd = String(today.getDate()).padStart(2, '0');
+document.getElementById('test-date').value = `${yyyy}-${mm}-${dd}`;
+</script>
+</body>
+</html>
